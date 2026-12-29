@@ -14,11 +14,11 @@
 <meta property="og:site_name" content="The Local Boutique">
 <meta property="og:title" content="The Local Boutique — Your favourite local fashion, now online">
 <meta property="og:description" content="Discover trendy clothing and stylish fashion accessories from your trusted local shop, now available to browse and order anytime.">
-<meta property="og:image" content="https://thelocalboutique.com/assets/hero.jpg">
+<meta property="og:image" content="https://thelocalboutique.com/assets/hero-portrait.jpg">
 <meta property="og:url" content="https://thelocalboutique.com/">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="preload" as="image" href="assets/hero.jpg">
+<link rel="preload" as="image" href="assets/hero-portrait.jpg">
 <link rel="stylesheet" href="css/style.css">
 
 <!-- Local business structured data (helps Google show shop details) -->
@@ -60,7 +60,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 
 <div class="announce">
-  <strong>Free local delivery</strong> on orders over $50 &nbsp;·&nbsp; Cash on Delivery available &nbsp;·&nbsp; Open daily 10 AM – 9 PM
+  New pieces land every week &nbsp;·&nbsp; <strong>Order online, delivered to your door</strong>
 </div>
 
 <header class="site-header">
@@ -107,43 +107,52 @@
 
   <!-- ============================= HERO ============================= -->
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero__media">
-      <img src="assets/hero.jpg" alt="Neutral-toned clothing on a brass rail with a leather handbag and sunglasses in The Local Boutique" width="1248" height="832" fetchpriority="high">
-    </div>
-    <div class="hero__panel">
-      <div class="container" style="display:flex">
-        <div class="hero__card">
-          <span class="eyebrow">Est. 2026 · Jackson, MS</span>
-          <h1 id="hero-title">Your favourite local fashion — now online, delivered to your door.</h1>
-          <p>Discover trendy clothing and stylish fashion accessories from your trusted local shop, now available to browse and order anytime.</p>
-          <div class="hero__cta">
-            <a class="btn btn--accent" href="#shop">Shop now</a>
-            <a class="btn btn--ghost" href="#categories">Browse collection</a>
-          </div>
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <span class="eyebrow">Est. 2026 · Jackson, Mississippi</span>
+        <h1 class="hero__title" id="hero-title">
+          Your favourite local fashion — <em>now online</em>, delivered to your door.
+        </h1>
+        <p class="hero__lede">
+          Discover trendy clothing and stylish fashion accessories from your trusted local
+          shop, now available to browse and order anytime.
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--accent" href="#shop">Shop the collection</a>
+          <a class="hero__link" href="#categories">
+            Browse categories
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="hero__meta">
+          <span><span class="hero__dot" aria-hidden="true"></span><strong>Open today</strong> 10:00 AM – 9:00 PM</span>
+          <a href="about.html#contact">Visit the shop</a>
         </div>
       </div>
-    </div>
-    <div class="hero__scroll" aria-hidden="true">Scroll</div>
-  </section>
 
-  <div class="trust-strip">
-    <div>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.4 7-11a7 7 0 10-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-      <span><strong>Local &amp; trusted</strong>Jackson’s own boutique</span>
+      <div class="hero__media">
+        <figure class="hero__figure">
+          <img src="assets/hero-portrait.jpg"
+               alt="A customer wearing a cream linen shirt and terracotta trousers, holding a tan leather handbag inside The Local Boutique"
+               width="900" height="1200" fetchpriority="high" decoding="async">
+        </figure>
+
+        <figure class="hero__inset">
+          <img src="assets/hero.jpg" alt="Neutral shirts and a leather bag on the shop rail"
+               width="260" height="300" loading="lazy" decoding="async">
+        </figure>
+      </div>
     </div>
-    <div>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h10v9H3zM13 11h4l4 3v2h-8z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>
-      <span><strong>Fast delivery</strong>1–2 days locally</span>
+
+    <div class="hero__strip">
+      <ul>
+        <li>Free local delivery over $50</li>
+        <li>Cash on Delivery available</li>
+        <li>7-day easy exchange</li>
+        <li>Card &amp; mobile banking</li>
+      </ul>
     </div>
-    <div>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19"/></svg>
-      <span><strong>Pay your way</strong>Card, mobile banking or COD</span>
-    </div>
-    <div>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 10-2.6 5.9"/><path d="M20 5v5h-5"/></svg>
-      <span><strong>7-day exchange</strong>No-hassle size swaps</span>
-    </div>
-  </div>
+  </section>
 
   <!-- ========================== CATEGORIES ========================== -->
   <section class="section" id="categories" aria-labelledby="cat-title">
