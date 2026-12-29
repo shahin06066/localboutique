@@ -182,8 +182,39 @@ const SEED_PRODUCTS = [
     featured: false,
     isNew: false,
     createdAt: 1762992000000
+  },
+  {
+    id: "p-1007",
+    title: "Classic Navy Polo Shirt",
+    category: "men",
+    price: 15.0,
+    compareAt: 19.0,
+    image: "assets/product-polo.jpg",
+    description:
+      "Pique-knit cotton polo with a ribbed collar, two-button placket and a clean, slightly tapered body. Holds its shape wash after wash — an easy upgrade on a plain tee.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    stock: 22,
+    featured: false,
+    isNew: true,
+    createdAt: 1767225600000
+  },
+  {
+    id: "p-1008",
+    title: "Linen Blend Co-ord Set",
+    category: "women",
+    price: 34.0,
+    compareAt: null,
+    image: "assets/product-coord.jpg",
+    description:
+      "Boxy short-sleeve shirt with matching wide-leg trousers in a breathable linen-cotton blend. Wear it together for an effortless set, or split it with pieces you already own.",
+    sizes: ["XS", "S", "M", "L", "XL"],
+    stock: 14,
+    featured: false,
+    isNew: false,
+    createdAt: 1766620800000
   }
 ];
+
 
 const TESTIMONIALS = [
   {

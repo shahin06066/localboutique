@@ -8,7 +8,7 @@
   "use strict";
 
   const KEYS = {
-    products: "tlb_products_v1",
+    products: "tlb_products_v2",
     cart: "tlb_cart_v1",
     orders: "tlb_orders_v1",
     settings: "tlb_settings_v1",
