@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owner Dashboard | The Local Boutique</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f3f1ea">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-body">
+
+<!-- ============================ LOGIN GATE ============================ -->
+<section class="admin-gate" id="adminGate">
+  <div class="admin-gate__card">
+    <a class="brand" href="index.html" aria-label="The Local Boutique">
+      <img class="brand-mark" src="assets/logo-mark.png" alt="" width="76" height="30">
+      <span class="brand-text">
+        <strong>The Local Boutique</strong>
+        <small>Owner dashboard</small>
+      </span>
+    </a>
+    <h1 style="font-size:1.5rem;margin-bottom:6px">Welcome back</h1>
+    <p style="font-size:.9rem;color:var(--ink-3);margin-bottom:22px">Sign in to add products, update prices and manage orders.</p>
+
+    <div class="admin-hint">
+      Demo login — username <code>admin</code> · password <code>boutique2026</code>
+    </div>
+
+    <form data-login-form novalidate>
+      <div class="form-status" data-login-status></div>
+      <label class="field"><span class="label">Username</span>
+        <input type="text" name="username" autocomplete="username" required placeholder="admin">
+      </label>
+      <label class="field"><span class="label">Password</span>
+        <input type="password" name="password" autocomplete="current-password" required placeholder="••••••••">
+      </label>
+      <button class="btn btn--accent btn--block" type="submit">Sign in</button>
+    </form>
+    <p style="font-size:.76rem;color:var(--ink-3);margin-top:16px;text-align:center">
+      <a href="index.html" style="text-decoration:underline">← Back to the store</a>
+    </p>
+  </div>
+</section>
+
+<!-- ============================= DASHBOARD ============================= -->
+<div class="admin-shell" id="adminApp" hidden>
+  <div class="admin-top">
+    <div>
+      <h1>Owner dashboard</h1>
+      <p>Signed in as shop owner · changes save instantly to this browser</p>
+    </div>
+    <div class="admin-top__actions">
+      <a class="btn btn--ghost btn--sm" href="index.html" target="_blank" rel="noopener">View store</a>
+      <button class="btn btn--sm" type="button" data-logout>Sign out</button>
+    </div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat"><span>Products live</span><strong data-stat-products>0</strong></div>
+    <div class="stat"><span>Orders received</span><strong data-stat-orders>0</strong></div>
+    <div class="stat"><span>Revenue</span><strong data-stat-revenue>$0.00</strong></div>
+    <div class="stat"><span>New / unfulfilled</span><strong data-stat-new>0</strong></div>
+  </div>
+
+  <div class="admin-tabs" role="tablist">
+    <button class="is-active" type="button" data-tab="products" role="tab">Products</button>
+    <button type="button" data-tab="orders" role="tab">Orders</button>
+    <button type="button" data-tab="messages" role="tab">Messages</button>
+    <button type="button" data-tab="settings" role="tab">Settings</button>
+  </div>
+
+  <!-- Products -->
+  <section class="panel" data-panel="products">
+    <div class="panel__head">
+      <h2>Product catalogue</h2>
+      <div style="display:flex;gap:10px;align-items:center">
+        <input type="search" placeholder="Search products…" data-product-search style="max-width:200px;padding:9px 12px;font-size:.85rem">
+        <button class="btn btn--accent btn--sm" type="button" data-new-product>+ Add product</button>
+      </div>
+    </div>
+    <div class="panel__body table-wrap">
+      <table class="admin-table" data-products-table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Was</th>
+            <th>Stock</th>
+            <th>Visibility</th>
+            <th style="text-align:right">Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Orders -->
+  <section class="panel" data-panel="orders" hidden>
+    <div class="panel__head">
+      <h2>Orders</h2>
+      <button class="mini-btn" type="button" data-export-orders>Export CSV</button>
+    </div>
+    <div class="panel__body table-wrap">
+      <table class="admin-table" data-orders-table>
+        <thead>
+          <tr>
+            <th>Order</th>
+            <th>Customer</th>
+            <th>Items</th>
+            <th>Total</th>
+            <th>Payment</th>
+            <th>Status</th>
+            <th style="text-align:right">Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Messages -->
+  <section class="panel" data-panel="messages" hidden>
+    <div class="panel__head"><h2>Contact &amp; order enquiries</h2></div>
+    <div class="panel__body table-wrap">
+      <table class="admin-table" data-messages-table>
+        <thead>
+          <tr><th>Date</th><th>Name</th><th>Contact</th><th>Message</th><th style="text-align:right">Actions</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Settings -->
+  <section class="panel" data-panel="settings" hidden>
+    <div class="panel__head"><h2>Store settings</h2></div>
+    <div class="panel__body panel__body--pad">
+      <div class="settings-grid">
+        <div>
+          <h3>Delivery charges (USD)</h3>
+          <form data-shipping-form>
+            <div class="form-status" data-shipping-status></div>
+            <div class="field-row">
+              <label class="field"><span class="label">Local delivery</span>
+                <input type="number" name="local" step="0.01" min="0" value="4.99">
+              </label>
+              <label class="field"><span class="label">Nationwide</span>
+                <input type="number" name="nationwide" step="0.01" min="0" value="7.99">
+              </label>
+            </div>
+            <div class="field-row">
+              <label class="field"><span class="label">Express shipping</span>
+                <input type="number" name="express" step="0.01" min="0" value="14.99">
+              </label>
+              <label class="field"><span class="label">Free delivery over</span>
+                <input type="number" name="freeOver" step="1" min="0" value="50">
+              </label>
+            </div>
+            <button class="btn btn--accent btn--sm" type="submit">Save delivery rules</button>
+          </form>
+        </div>
+        <div>
+          <h3>Dashboard access</h3>
+          <form data-credentials-form>
+            <div class="form-status" data-credentials-status></div>
+            <label class="field"><span class="label">Username</span>
+              <input type="text" name="username" value="admin">
+            </label>
+            <label class="field"><span class="label">Password</span>
+              <input type="text" name="password" value="boutique2026">
+              <span class="hint">Demo only — set up real authentication on your server before launch.</span>
+            </label>
+            <button class="btn btn--accent btn--sm" type="submit">Update credentials</button>
+          </form>
+          <h3 style="margin-top:28px">Danger zone</h3>
+          <p style="font-size:.84rem;color:var(--ink-3);margin-bottom:10px">
+            Restore the six demo products that shipped with the site and clear all test orders.
+          </p>
+          <button class="mini-btn mini-btn--danger" type="button" data-reset-demo>Reset demo data</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========================= PRODUCT EDITOR ========================= -->
+<div class="admin-drawer" id="productDrawer" aria-hidden="true">
+  <div class="admin-drawer__scrim" data-close-drawer></div>
+  <div class="admin-drawer__panel" role="dialog" aria-modal="true" aria-label="Product editor">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+      <h2 style="font-size:1.25rem;margin:0" data-drawer-title>Add product</h2>
+      <button class="icon-btn" type="button" data-close-drawer aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <form data-product-form novalidate>
+      <div class="form-status" data-product-status></div>
+      <label class="field"><span class="label">Product title *</span>
+        <input type="text" name="title" required>
+        <span class="error">A title is required.</span>
+      </label>
+      <div class="field-row">
+        <label class="field"><span class="label">Category *</span>
+          <select name="category">
+            <option value="women">Women's Wear</option>
+            <option value="men">Men's Collection</option>
+            <option value="accessories">Fashion Accessories</option>
+          </select>
+        </label>
+        <label class="field"><span class="label">Stock quantity</span>
+          <input type="number" name="stock" min="0" step="1" value="10">
+        </label>
+      </div>
+      <div class="field-row">
+        <label class="field"><span class="label">Price (USD) *</span>
+          <input type="number" name="price" min="0" step="0.01" required>
+          <span class="error">Enter a valid price.</span>
+        </label>
+        <label class="field"><span class="label">Compare-at price</span>
+          <input type="number" name="compareAt" min="0" step="0.01" placeholder="Leave blank if no sale">
+        </label>
+      </div>
+      <label class="field"><span class="label">Sizes (comma separated)</span>
+        <input type="text" name="sizes" placeholder="S, M, L, XL — or “One size”">
+      </label>
+      <label class="field"><span class="label">Description</span>
+        <textarea name="description" rows="4"></textarea>
+      </label>
+      <label class="field"><span class="label">Image</span>
+        <input type="text" name="image" placeholder="assets/product-shirt.jpg">
+        <span class="hint">Use a file in <code>assets/</code> or upload a new photo below.</span>
+      </label>
+      <label class="field"><span class="label">Upload a photo</span>
+        <input type="file" accept="image/*" data-image-upload>
+        <span class="hint">Uploads are stored in this browser as a data URL (max ~2 MB).</span>
+      </label>
+      <div data-image-preview style="margin-bottom:18px"></div>
+      <div class="field-row">
+        <label class="pay-option" style="padding:10px 12px">
+          <input type="checkbox" name="featured">
+          <span class="pay-option__text"><strong style="font-size:.85rem">Featured</strong></span>
+        </label>
+        <label class="pay-option" style="padding:10px 12px">
+          <input type="checkbox" name="isNew">
+          <span class="pay-option__text"><strong style="font-size:.85rem">New arrival</strong></span>
+        </label>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:8px">
+        <button class="btn btn--accent btn--sm" type="submit" data-save-product>Save product</button>
+        <button class="mini-btn" type="button" data-close-drawer>Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
